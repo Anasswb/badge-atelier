@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Campus — Mon badge d’atelier</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-marque">
+      <img src="img/logo-ucd.png" alt="Université Chouaïb Doukkali" class="logo logo-ucd">
+      <span class="entete-texte">Atelier Campus · Faculté des Sciences d’El Jadida</span>
+    </div>
+    <img src="img/logo-fs.png" alt="Faculté des Sciences d’El Jadida" class="logo logo-fs">
+  </header>
+
+  <div class="intro">
+    <p class="surtitre">JavaScript · DOM et événements</p>
+    <h1>Mon badge d’atelier</h1>
+    <p class="chapo">Choisissez un atelier et personnalisez votre badge.</p>
+  </div>
+
+  <main class="grille">
+    <section class="carte carte-form" aria-labelledby="titre-inscription">
+      <h2 id="titre-inscription" class="carte-titre"><span class="puce">1</span>Inscription</h2>
+      <form id="fiche" novalidate>
+        <label for="prenom">Prénom</label>
+        <input id="prenom" required minlength="2" maxlength="36" placeholder="Ex. Hiba" aria-describedby="erreur" autocomplete="off">
+        <p id="erreur" role="alert"></p>
+
+        <label for="atelier">Atelier</label>
+        <div class="select">
+          <select id="atelier">
+            <option>JavaScript</option>
+            <option>DOM</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primaire">Valider l’inscription</button>
+        <p id="confirmation" role="status"></p>
+      </form>
+    </section>
+
+    <section class="carte carte-badge" aria-label="Aperçu du badge">
+      <h2 class="carte-titre"><span class="puce">2</span>Aperçu en direct</h2>
+
+      <div class="porte-badge">
+        <span class="trou" aria-hidden="true"></span>
+        <div id="badge" class="badge">
+          <div class="badge-line">
+            <h2 id="titre">Badge d’atelier</h2>
+            <span id="etiquette-atelier">JavaScript</span>
+          </div>
+          <p id="apercu">Votre prénom</p>
+          <small>Faculté des Sciences / El Jadida</small>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="renommer" class="btn">Changer le titre</button>
+        <button id="couleur" class="btn" aria-pressed="false">Changer la couleur</button>
+      </div>
+
+      <div class="compteur-ligne">
+        <p>Encouragements · <output id="compteur">0</output></p>
+        <button id="plus" class="btn btn-accent">Applaudir +1</button>
+      </div>
+
+      <button id="aide" class="lien-aide">Comment fonctionne le badge ?</button>
+      <p id="indice" role="status"></p>
+    </section>
+
+    <aside class="carte carte-journal" aria-labelledby="titre-journal">
+      <h2 id="titre-journal" class="carte-titre carte-titre-sombre"><span class="puce">3</span>Journal des événements</h2>
+      <p class="journal-aide">Chaque geste affiche ici l’événement reçu et l’élément concerné.</p>
+      <ol id="journal-liste" class="journal-liste" aria-live="off"></ol>
+    </aside>
+  </main>
+
+  <footer class="pied">ZAKARIA ESSABIR · BOUJRIDA AISSA · KHADIJA KADIRI</footer>
+</body>
+</html>
